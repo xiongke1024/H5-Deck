@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="fs-language" content="zh-only">
+  <title>AI销售管理变革推进方案 · 客户共建路径</title>
+  <link rel="stylesheet" href="assets/feishu-deck.css">
+  <style>
+    .deck-stage {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 192px;
+      bottom: 88px;
+    }
+
+    .cover-kicker {
+      color: var(--fs-teal);
+      font-size: 28px;
+      line-height: 1.35;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .cover-line {
+      color: var(--fs-text-72);
+      font-size: 28px;
+      line-height: 1.45;
+      margin-top: 28px;
+      max-width: 980px;
+    }
+
+    .roadmap-stage {
+      display: grid;
+      grid-template-rows: 96px 1fr;
+      gap: 32px;
+    }
+
+    .roadmap-service {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.045);
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fs-text);
+      font-size: 38px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .roadmap-service .plus {
+      margin: 0 22px;
+      color: var(--fs-teal);
+    }
+
+    .roadmap-core {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 170px minmax(0,1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .phase-panel {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.035);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 22px;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--phase-line);
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .phase-name {
+      color: var(--fs-text);
+      font-size: 38px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .phase-goal {
+      color: var(--fs-text-65);
+      font-size: 18px;
+      line-height: 1.35;
+      max-width: 360px;
+      text-align: right;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .steps.is-after {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .step-card {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 184px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 10px;
+    }
+
+    .steps.is-after .step-card {
+      grid-template-columns: 52px 168px 1fr;
+      grid-template-rows: none;
+      align-items: center;
+      padding: 15px 20px;
+      min-height: 78px;
+      gap: 18px;
+    }
+
+    .step-card .num,
+    .mini-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--fs-text);
+      background: var(--phase-chip, rgba(60,127,255,0.22));
+      font-size: 18px;
+      font-weight: 800;
+      font-family: var(--fs-font-mono);
+    }
+
+    .step-card h3 {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--fs-text-65);
+      font-size: 18px;
+      line-height: 1.38;
+    }
+
+    .steps.is-after .step-card h3 {
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .steps.is-after .step-card p {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .contract-bridge {
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      min-width: 0;
+    }
+
+    .bridge-line {
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, var(--fs-divider), transparent);
+    }
+
+    .bridge-badge {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      border: 1px solid rgba(60,127,255,0.5);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(51,214,192,0.18), transparent 54%),
+        rgba(60,127,255,0.10);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--fs-text);
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      height: 100%;
+    }
+
+    .big-panel,
+    .quiet-panel {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .big-panel {
+      display: grid;
+      grid-template-rows: auto auto;
+      align-content: start;
+      gap: 22px;
+    }
+
+    .panel-title {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 38px;
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .panel-sub {
+      margin: 10px 0 0;
+      color: var(--fs-text-65);
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .answer-list,
+    .deliver-list {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .answer-row,
+    .deliver-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 18px;
+      align-items: start;
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.035);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .answer-row h3,
+    .deliver-row h3,
+    .track-card h3,
+    .scope-card h3,
+    .role-card h3 {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .answer-row p,
+    .deliver-row p,
+    .track-card p,
+    .scope-card p,
+    .role-card p,
+    .bar-step p {
+      margin: 8px 0 0;
+      color: var(--fs-text-65);
+      font-size: 22px;
+      line-height: 1.38;
+    }
+
+    .answer-row h3,
+    .deliver-row h3 {
+      font-size: 26px;
+    }
+
+    .answer-row p,
+    .deliver-row p {
+      font-size: 21px;
+      line-height: 1.32;
+    }
+
+    .kpi-band {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-pill {
+      border: 1px solid rgba(51,214,192,0.25);
+      background: rgba(51,214,192,0.07);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .kpi-pill .v {
+      color: var(--fs-teal);
+      font-size: 38px;
+      line-height: 1.1;
+      font-weight: 800;
+      font-family: var(--fs-font-mono);
+    }
+
+    .kpi-pill .l {
+      color: var(--fs-text-72);
+      font-size: 18px;
+      line-height: 1.35;
+      margin-top: 8px;
+    }
+
+    .two-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: auto;
+      align-self: start;
+    }
+
+    .track-card {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-rows: 248px auto auto auto auto;
+      gap: 15px;
+      align-content: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track-card h3 {
+      font-size: 34px;
+      line-height: 1.12;
+      text-align: center;
+    }
+
+    .track-card p {
+      max-width: 680px;
+      margin: 8px auto 0;
+      font-size: 20px;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .track-visual {
+      width: 248px;
+      height: 248px;
+      justify-self: center;
+      border: 1px solid var(--fs-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.35);
+      min-height: 0;
+    }
+
+    .track-visual .visual-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: center/cover no-repeat var(--img);
+    }
+
+    .track-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--track-line);
+    }
+
+    .question-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .question {
+      color: var(--fs-text-72);
+      font-size: 19px;
+      line-height: 1.24;
+      padding: 12px 16px;
+      border: 1px solid var(--fs-hairline);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .verify-strip {
+      border: 1px solid rgba(60,127,255,0.32);
+      background: rgba(60,127,255,0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--fs-text);
+      font-size: 19px;
+      line-height: 1.35;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .scenario-stage {
+      display: grid;
+      grid-template-rows: 205px 72px 420px;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .sales-flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      border: 1px solid rgba(254,127,0,0.24);
+      background: rgba(254,127,0,0.045);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .sales-flow::before {
+      content: "";
+      display: none;
+    }
+
+    .flow-label {
+      position: absolute;
+      left: 22px;
+      top: -15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(254,127,0,0.18);
+      color: var(--fs-orange);
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 800;
+      z-index: 3;
+    }
+
+    .flow-node {
+      position: relative;
+      border: 1px solid rgba(254,127,0,0.22);
+      background: rgba(254,127,0,0.055);
+      border-radius: 12px;
+      padding: 16px 14px;
+      min-width: 0;
+    }
+
+    .flow-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-top: 2px solid rgba(254,127,0,0.58);
+      border-right: 2px solid rgba(254,127,0,0.58);
+      transform: translateY(-50%) rotate(45deg);
+      background: var(--fs-bg-0);
+      z-index: 2;
+    }
+
+    .flow-node h3 {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .flow-node p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,0.68);
+      font-size: 16px;
+      line-height: 1.32;
+    }
+
+    .abstraction-band {
+      border: 1px solid rgba(60,127,255,0.30);
+      background: rgba(60,127,255,0.075);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 26px;
+    }
+
+    .abstraction-band .copy {
+      color: var(--fs-text);
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .abstraction-band .arrow {
+      height: 2px;
+      background: var(--fs-grad-keyline);
+      position: relative;
+    }
+
+    .abstraction-band .arrow::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -5px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--fs-teal);
+      border-right: 2px solid var(--fs-teal);
+      transform: rotate(45deg);
+    }
+
+    .matrix {
+      min-height: 0;
+      height: 100%;
+      position: relative;
+      border: 1px solid var(--fs-hairline);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.035);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .quadrant {
+      border: 1px solid var(--fs-hairline);
+      border-radius: 12px;
+      padding: 18px;
+      background: rgba(255,255,255,0.035);
+      display: grid;
+      align-content: center;
+    }
+
+    .quadrant.is-priority {
+      border-color: rgba(51,214,192,0.44);
+      background: rgba(51,214,192,0.08);
+    }
+
+    .quadrant h3 {
+      margin: 0 0 10px;
+      color: var(--fs-text);
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .quadrant p {
+      margin: 0;
+      color: var(--fs-text-65);
+      font-size: 20px;
+      line-height: 1.32;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .scope-card {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 30px;
+      display: grid;
+      grid-template-rows: auto auto;
+      align-content: start;
+      gap: 24px;
+    }
+
+    .scope-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .scope-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+      align-items: center;
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.035);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .scope-row .tag {
+      color: var(--fs-blue);
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      font-family: var(--fs-font-cjk);
+    }
+
+    .scope-row .text {
+      color: var(--fs-text-72);
+      font-size: 27px;
+      line-height: 1.28;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .post-stage {
+      display: grid;
+      grid-template-rows: 230px auto;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .post-visual {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.035);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 260px 1fr 220px;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .post-visual .summary {
+      color: var(--fs-text);
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .arch-stack {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .arch-box {
+      border: 1px solid rgba(60,127,255,0.28);
+      background: rgba(60,127,255,0.075);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      min-height: 128px;
+    }
+
+    .arch-box.is-employees {
+      border-color: rgba(51,214,192,0.34);
+      background: rgba(51,214,192,0.075);
+    }
+
+    .arch-box h3 {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 26px;
+      line-height: 1.18;
+    }
+
+    .arch-box p {
+      margin: 0;
+      color: var(--fs-text-65);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .employee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .employee-chip {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.045);
+      border-radius: 999px;
+      padding: 8px 10px;
+      color: var(--fs-text-72);
+      font-size: 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .service-loop {
+      border: 1px solid rgba(159,111,241,0.30);
+      background: rgba(159,111,241,0.075);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--fs-text);
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .lane-map {
+      display: grid;
+      gap: 14px;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .lane .label {
+      color: var(--fs-text-72);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .lane .line {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .lane .dot {
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(60,127,255,0.14);
+      border: 1px solid rgba(60,127,255,0.32);
+    }
+
+    .lane .dot.is-on {
+      background: var(--fs-grad-keyline);
+      border-color: transparent;
+    }
+
+    .bar-step {
+      display: grid;
+      grid-template-columns: 74px 300px 1fr;
+      gap: 22px;
+      align-items: center;
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    .bar-step .milestone {
+      color: var(--fs-blue);
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      font-family: var(--fs-font-mono);
+    }
+
+    .bar-step h3 {
+      margin: 0;
+      color: var(--fs-text);
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .role-stage {
+      display: grid;
+      grid-template-rows: 540px 116px;
+      gap: 26px;
+      height: 100%;
+    }
+
+    .role-card {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 34px 30px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--role-line);
+    }
+
+    .role-list {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .role-list .item {
+      color: var(--fs-text-72);
+      font-size: 21px;
+      line-height: 1.35;
+      border-bottom: 1px dashed var(--fs-hairline);
+      padding-bottom: 16px;
+    }
+
+    .handoff-visual {
+      border: 1px solid var(--fs-hairline);
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: 1fr 64px 1fr 64px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .handoff-box {
+      color: var(--fs-text);
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .handoff-arrow {
+      height: 2px;
+      background: var(--fs-grad-keyline);
+      position: relative;
+    }
+
+    .handoff-arrow::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -5px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--fs-teal);
+      border-right: 2px solid var(--fs-teal);
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="slide-frame">
+      <div class="slide" data-layout="cover" data-screen-label="01 封面" data-slide-key="cover">
+        <div class="wordmark"></div>
+        <div class="stage">
+          <div class="cover-kicker" data-text-id="slide-01.kicker">客户共建指引</div>
+          <h1 class="title title-zh" data-text-id="slide-01.title">AI销售管理变革<br>推进方案</h1>
+          <p class="cover-line" data-text-id="slide-01.line">从签约前诊断共识，到签约后蓝图、MVP、集成与推广，帮助客户看清项目如何一步步落地。</p>
+        </div>
+        <div class="author">
+          <span data-text-id="slide-01.author">AI咨询 + 落地交付服务</span><br>
+          <span data-text-id="slide-01.date">2026.05</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="02 全局总览" data-slide-key="global-roadmap" data-accent="blue">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-02.title">AI销售管理变革服务</h2>
+        </div>
+        <div class="deck-stage roadmap-stage">
+          <div class="roadmap-service">
+            <span data-text-id="slide-02.service.left">AI咨询</span>
+            <span class="plus" data-text-id="slide-02.service.plus">+</span>
+            <span data-text-id="slide-02.service.right">实施交付落地</span>
+          </div>
+          <div class="roadmap-core">
+            <section class="phase-panel" style="--phase-line: linear-gradient(90deg, var(--fs-teal), var(--fs-blue)); --phase-chip: rgba(51,214,192,0.22);">
+              <div class="phase-head">
+                <div class="phase-name" data-text-id="slide-02.pre.title">签约前</div>
+                <div class="phase-goal" data-text-id="slide-02.pre.goal">定问题、定场景、定投入、定边界</div>
+              </div>
+              <div class="steps">
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.pre.step-01.num">01</div>
+                  <h3 data-text-id="slide-02.pre.step-01.title">初步调研</h3>
+                  <p data-text-id="slide-02.pre.step-01.body">高管访谈与一线问卷并行，交叉验证管理目标与真实动作。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.pre.step-02.num">02</div>
+                  <h3 data-text-id="slide-02.pre.step-02.title">场景圈定</h3>
+                  <p data-text-id="slide-02.pre.step-02.body">把销售链路病灶翻译成可落地场景，优先选择高价值且高可行的MVP。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.pre.step-03.num">03</div>
+                  <h3 data-text-id="slide-02.pre.step-03.title">人天评估</h3>
+                  <p data-text-id="slide-02.pre.step-03.body">按场景拆分咨询、原型、集成协同与试点陪跑投入。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.pre.step-04.num">04</div>
+                  <h3 data-text-id="slide-02.pre.step-04.title">SOW定稿</h3>
+                  <p data-text-id="slide-02.pre.step-04.body">明确范围、交付物、里程碑、分工、验收标准与风险假设。</p>
+                </article>
+              </div>
+            </section>
+            <div class="contract-bridge">
+              <div class="bridge-line"></div>
+              <div class="bridge-badge" data-text-id="slide-02.bridge">签约<br>启动共建</div>
+              <div class="bridge-line"></div>
+            </div>
+            <section class="phase-panel" style="--phase-line: linear-gradient(90deg, var(--fs-blue), var(--fs-violet)); --phase-chip: rgba(60,127,255,0.22);">
+              <div class="phase-head">
+                <div class="phase-name" data-text-id="slide-02.after.title">签约后</div>
+                <div class="phase-goal" data-text-id="slide-02.after.goal">先共创蓝图，再小步验证，最后分阶段推广</div>
+              </div>
+              <div class="steps is-after">
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.after.step-01.num">M1</div>
+                  <h3 data-text-id="slide-02.after.step-01.title">业务蓝图共创</h3>
+                  <p data-text-id="slide-02.after.step-01.body">对齐统一入口、数字员工形态和系统边界。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.after.step-02.num">M2</div>
+                  <h3 data-text-id="slide-02.after.step-02.title">MVP敏捷验证</h3>
+                  <p data-text-id="slide-02.after.step-02.body">选1到2个场景跑通业务流、数据流和AI能力。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.after.step-03.num">M3</div>
+                  <h3 data-text-id="slide-02.after.step-03.title">基础数据接入</h3>
+                  <p data-text-id="slide-02.after.step-03.body">接口、权限、主数据归属和回滚机制同步确认。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.after.step-04.num">M4</div>
+                  <h3 data-text-id="slide-02.after.step-04.title">数字员工上线</h3>
+                  <p data-text-id="slide-02.after.step-04.body">统一入口与AI助手分批上线，进入真实使用。</p>
+                </article>
+                <article class="step-card">
+                  <div class="num" data-text-id="slide-02.after.step-05.num">M5</div>
+                  <h3 data-text-id="slide-02.after.step-05.title">试点推广迭代</h3>
+                  <p data-text-id="slide-02.after.step-05.body">围绕使用率、过程指标和业务指标持续复盘。</p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="03 签约前总览" data-slide-key="pre-contract-overview">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-03.title">签约前：把项目从方向共识推进到可签约范围</h2>
+        </div>
+        <div class="deck-stage overview-grid">
+          <section class="big-panel">
+            <div>
+              <h3 class="panel-title" data-text-id="slide-03.left.title">要共同回答的三个问题</h3>
+              <p class="panel-sub" data-text-id="slide-03.left.sub">调研阶段不急着做系统，而是先把业务问题、优先场景和投入边界说清楚。</p>
+            </div>
+            <div class="answer-list">
+              <div class="answer-row">
+                <div class="mini-num" data-text-id="slide-03.answer-01.num">1</div>
+                <div><h3 data-text-id="slide-03.answer-01.title">问题在哪</h3><p data-text-id="slide-03.answer-01.body">销售管理链路里哪些动作看不见、看不透、不敢信。</p></div>
+              </div>
+              <div class="answer-row">
+                <div class="mini-num" data-text-id="slide-03.answer-02.num">2</div>
+                <div><h3 data-text-id="slide-03.answer-02.title">先改什么</h3><p data-text-id="slide-03.answer-02.body">从价值和可行性里筛出一期最值得做的2到3个场景。</p></div>
+              </div>
+              <div class="answer-row">
+                <div class="mini-num" data-text-id="slide-03.answer-03.num">3</div>
+                <div><h3 data-text-id="slide-03.answer-03.title">怎么签约</h3><p data-text-id="slide-03.answer-03.body">把范围、交付物、里程碑、分工和验收写入SOW。</p></div>
+              </div>
+            </div>
+          </section>
+          <section class="quiet-panel">
+            <h3 class="panel-title" data-text-id="slide-03.right.title">签约前核心产出</h3>
+            <p class="panel-sub" data-text-id="slide-03.right.sub">所有输出都服务于一个目标：让客户知道项目为什么做、做什么、不做什么。</p>
+            <div class="deliver-list" style="margin-top:28px;">
+              <div class="deliver-row"><div class="mini-num" data-text-id="slide-03.deliver-01.num">A</div><div><h3 data-text-id="slide-03.deliver-01.title">现状诊断报告</h3><p data-text-id="slide-03.deliver-01.body">沉淀销售管理链路病灶图。</p></div></div>
+              <div class="deliver-row"><div class="mini-num" data-text-id="slide-03.deliver-02.num">B</div><div><h3 data-text-id="slide-03.deliver-02.title">场景优先级矩阵</h3><p data-text-id="slide-03.deliver-02.body">按价值和可行性确定一期范围。</p></div></div>
+              <div class="deliver-row"><div class="mini-num" data-text-id="slide-03.deliver-03.num">C</div><div><h3 data-text-id="slide-03.deliver-03.title">人天估算与路线图</h3><p data-text-id="slide-03.deliver-03.body">按场景拆分投入与推进节奏。</p></div></div>
+              <div class="deliver-row"><div class="mini-num" data-text-id="slide-03.deliver-04.num">D</div><div><h3 data-text-id="slide-03.deliver-04.title">SOW初稿</h3><p data-text-id="slide-03.deliver-04.body">形成可评审、可签约的工作说明书。</p></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="04 双轨调研" data-slide-key="dual-track-research">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-04.title">双轨调研：管理意图与一线真实动作交叉验证</h2>
+        </div>
+        <div class="deck-stage two-track">
+          <section class="track-card" style="--track-line: linear-gradient(90deg, var(--fs-teal), var(--fs-blue));">
+            <div class="track-visual">
+              <div class="visual-img" style="--img:url('assets/generated/exec-interview.png')"></div>
+            </div>
+            <div>
+              <h3 data-text-id="slide-04.track-01.title">高管访谈</h3>
+              <p data-text-id="slide-04.track-01.body">面向业务一号位、销售VP、大区负责人和IT负责人，明确未来12到18个月的管理变化目标。</p>
+            </div>
+            <div class="question-list">
+              <div class="question" data-text-id="slide-04.track-01.q1">最希望销售管理发生什么变化</div>
+              <div class="question" data-text-id="slide-04.track-01.q2">哪些数据和动作现在看不见、看不透、不敢信</div>
+              <div class="question" data-text-id="slide-04.track-01.q3">哪些系统、流程和数据边界第一阶段不能动</div>
+              <div class="question" data-text-id="slide-04.track-01.q4">哪些管理动作必须被AI化、数据化、可追踪</div>
+            </div>
+            <div class="verify-strip" data-text-id="slide-04.track-01.output">输出：战略意图、管理痛点、系统边界</div>
+          </section>
+          <section class="track-card" style="--track-line: linear-gradient(90deg, var(--fs-blue), var(--fs-violet));">
+            <div class="track-visual">
+              <div class="visual-img" style="--img:url('assets/generated/ai-survey-assistant.png')"></div>
+            </div>
+            <div>
+              <h3 data-text-id="slide-04.track-02.title">一线调研</h3>
+              <p data-text-id="slide-04.track-02.body">面向销售、区域经理和运营专员，建议覆盖100人次以上，快速结构化真实动作与录入负担。</p>
+            </div>
+            <div class="question-list">
+              <div class="question" data-text-id="slide-04.track-02.q1">每天填报的数据有多少来自真实记录</div>
+              <div class="question" data-text-id="slide-04.track-02.q2">最重复、最耗时、最想砍掉的动作是什么</div>
+              <div class="question" data-text-id="slide-04.track-02.q3">如果有AI助手，最希望它先替你做什么</div>
+              <div class="question" data-text-id="slide-04.track-02.q4">哪些提醒、汇总或复盘最值得自动化</div>
+            </div>
+            <div class="verify-strip" data-text-id="slide-04.track-02.output">输出：动作真实性、录入负担、AI期望</div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="05 场景圈定" data-slide-key="scenario-selection">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-05.title">场景圈定：从销售管理病灶筛出一期MVP</h2>
+        </div>
+        <div class="deck-stage scenario-stage">
+          <section class="sales-flow">
+            <div class="flow-label" data-text-id="slide-05.flow.label">销售管理全流程痛点示例</div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-01.title">线索发现</h3><p data-text-id="slide-05.flow-01.body">来源分散、质量参差、承接标准不一</p></div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-02.title">客户分级</h3><p data-text-id="slide-05.flow-02.body">画像靠个人记忆，分级动作不标准</p></div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-03.title">商机跟进</h3><p data-text-id="slide-05.flow-03.body">跟进颗粒度粗，过程难以干预</p></div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-04.title">关键节点</h3><p data-text-id="slide-05.flow-04.body">立项、招标、签约缺少预警路由</p></div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-05.title">客户经营</h3><p data-text-id="slide-05.flow-05.body">复购动作不连续，关键人维护无标准</p></div>
+            <div class="flow-node"><h3 data-text-id="slide-05.flow-06.title">经营看板</h3><p data-text-id="slide-05.flow-06.body">口径不一致，异常无法及时下钻</p></div>
+          </section>
+          <section class="abstraction-band">
+            <div class="copy" data-text-id="slide-05.abstract.left">从流程阶段识别具体病灶</div>
+            <div class="arrow"></div>
+            <div class="copy" data-text-id="slide-05.abstract.right">抽象成“价值 × 可行性”场景矩阵</div>
+          </section>
+          <section class="matrix">
+            <div class="quadrant"><h3 data-text-id="slide-05.q1.title">价值高 · 可行性低</h3><p data-text-id="slide-05.q1.body">进入蓝图规划，拆依赖，不作为一期承诺。</p></div>
+            <div class="quadrant is-priority"><h3 data-text-id="slide-05.q2.title">价值高 · 可行性高</h3><p data-text-id="slide-05.q2.body">一期优先，适合进入MVP敏捷验证。</p></div>
+            <div class="quadrant"><h3 data-text-id="slide-05.q3.title">价值低 · 可行性低</h3><p data-text-id="slide-05.q3.body">暂不纳入，避免消耗双方注意力。</p></div>
+            <div class="quadrant"><h3 data-text-id="slide-05.q4.title">价值低 · 可行性高</h3><p data-text-id="slide-05.q4.body">可作为体验优化，不作为变革主线。</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="06 人天与SOW" data-slide-key="effort-sow">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-06.title">人天评估与SOW：把共识写成可执行的签约范围</h2>
+        </div>
+        <div class="deck-stage scope-grid">
+          <section class="scope-card">
+            <div>
+              <h3 data-text-id="slide-06.left.title">人天按场景估算</h3>
+              <p data-text-id="slide-06.left.body">每个场景独立拆分咨询投入与实施投入，避免用一个大包价掩盖复杂度。</p>
+            </div>
+            <div class="scope-list">
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.left.row-01.tag">咨询</div><div class="text" data-text-id="slide-06.left.row-01.text">业务调研、流程梳理、提示词设计、方案蓝图</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.left.row-02.tag">原型</div><div class="text" data-text-id="slide-06.left.row-02.text">基于飞书多维表格、工作流和AI能力快速搭建</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.left.row-03.tag">集成</div><div class="text" data-text-id="slide-06.left.row-03.text">接口方案设计、联调协同、权限与回滚机制确认</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.left.row-04.tag">陪跑</div><div class="text" data-text-id="slide-06.left.row-04.text">试点走查、反馈收敛、运营复盘和迭代建议</div></div>
+            </div>
+          </section>
+          <section class="scope-card">
+            <div>
+              <h3 data-text-id="slide-06.right.title">SOW只写清楚可交付事项</h3>
+              <p data-text-id="slide-06.right.body">SOW在调研结束后提交初稿，双方共同评审范围、里程碑、分工与验收。</p>
+            </div>
+            <div class="scope-list">
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.right.row-01.tag">范围</div><div class="text" data-text-id="slide-06.right.row-01.text">纳入场景清单与明确不纳入事项</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.right.row-02.tag">交付</div><div class="text" data-text-id="slide-06.right.row-02.text">蓝图、原型、培训材料、运营机制</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.right.row-03.tag">验收</div><div class="text" data-text-id="slide-06.right.row-03.text">每个里程碑对应可观测指标</div></div>
+              <div class="scope-row"><div class="tag" data-text-id="slide-06.right.row-04.tag">边界</div><div class="text" data-text-id="slide-06.right.row-04.text">CRM字段改造、主数据治理由客户IT或原厂商承接</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-2col" data-screen-label="07 签约后总览" data-slide-key="post-contract-overview">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-07.title">签约后：先共创蓝图，再小步验证，最后规模化推广</h2>
+        </div>
+        <div class="deck-stage post-stage">
+          <section class="post-visual">
+            <div class="summary" data-text-id="slide-07.visual.title">飞书提供的<br>落地架构</div>
+            <div class="arch-stack">
+              <div class="arch-box">
+                <h3 data-text-id="slide-07.visual.entry.title">统一交互入口</h3>
+                <p data-text-id="slide-07.visual.entry.body">拜访、商机、任务、审批、通知统一承接</p>
+              </div>
+              <div class="arch-box is-employees">
+                <h3 data-text-id="slide-07.visual.employee.title">多个AI数字员工</h3>
+                <div class="employee-grid">
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-01">拜访助手</div>
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-02">商机助手</div>
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-03">节点雷达</div>
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-04">会议质检</div>
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-05">数据看板</div>
+                  <div class="employee-chip" data-text-id="slide-07.visual.employee-06">知识问答</div>
+                </div>
+              </div>
+              <div class="service-loop" data-text-id="slide-07.visual.service">持续推广迭代服务<br>运营复盘 · 培训赋能 · AI效果评测</div>
+            </div>
+          </section>
+          <section class="bar-list">
+            <div class="bar-step"><div class="milestone" data-text-id="slide-07.step-01.num">M1</div><h3 data-text-id="slide-07.step-01.title">整体业务研讨共创</h3><p data-text-id="slide-07.step-01.body">明确统一入口、数字员工、覆盖工序与既有系统边界。</p></div>
+            <div class="bar-step"><div class="milestone" data-text-id="slide-07.step-02.num">M2</div><h3 data-text-id="slide-07.step-02.title">MVP敏捷验证</h3><p data-text-id="slide-07.step-02.body">用真实数据跑通一个端到端场景，验证业务流、数据流与AI能力。</p></div>
+            <div class="bar-step"><div class="milestone" data-text-id="slide-07.step-03.num">M3</div><h3 data-text-id="slide-07.step-03.title">基础数据接入</h3><p data-text-id="slide-07.step-03.body">围绕接口范围、字段、频率、权限、日志和回滚方案完成生产化准备。</p></div>
+            <div class="bar-step"><div class="milestone" data-text-id="slide-07.step-04.num">M4</div><h3 data-text-id="slide-07.step-04.title">数字员工分阶段上线</h3><p data-text-id="slide-07.step-04.body">按照场景优先级逐步上线统一入口和AI助手，不一次性铺开所有能力。</p></div>
+            <div class="bar-step"><div class="milestone" data-text-id="slide-07.step-05.num">M5</div><h3 data-text-id="slide-07.step-05.title">试点、推广与持续迭代</h3><p data-text-id="slide-07.step-05.body">通过使用率、过程指标、业务指标和满意度判断是否进入规模化推广。</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-frame">
+      <div class="slide" data-layout="content-3up" data-screen-label="08 分工边界" data-slide-key="role-boundary">
+        <div class="wordmark"></div>
+        <div class="header">
+          <h2 class="title-zh" data-text-id="slide-08.title">飞书做什么，客户做什么：先把边界讲清楚</h2>
+        </div>
+        <div class="deck-stage role-stage">
+          <div class="role-grid">
+            <section class="role-card" style="--role-line: linear-gradient(90deg, var(--fs-teal), var(--fs-blue));">
+              <div>
+                <h3 data-text-id="slide-08.role-01.title">飞书侧</h3>
+                <p data-text-id="slide-08.role-01.body">负责AI咨询、协同入口、数字员工方案和实施陪跑。</p>
+              </div>
+              <div class="role-list">
+                <div class="item" data-text-id="slide-08.role-01.item-01">统一入口与协同流程设计</div>
+                <div class="item" data-text-id="slide-08.role-01.item-02">AI数字员工原型与提示词设计</div>
+                <div class="item" data-text-id="slide-08.role-01.item-03">MVP搭建、走查与迭代建议</div>
+                <div class="item" data-text-id="slide-08.role-01.item-04">试点运营陪跑和培训赋能</div>
+              </div>
+            </section>
+            <section class="role-card" style="--role-line: linear-gradient(90deg, var(--fs-blue), var(--fs-violet));">
+              <div>
+                <h3 data-text-id="slide-08.role-02.title">客户侧</h3>
+                <p data-text-id="slide-08.role-02.body">负责业务决策、真实数据、试点组织和既有系统改造。</p>
+              </div>
+              <div class="role-list">
+                <div class="item" data-text-id="slide-08.role-02.item-01">确认业务规则、组织范围和优先场景</div>
+                <div class="item" data-text-id="slide-08.role-02.item-02">提供真实数据、评测集和试点用户</div>
+                <div class="item" data-text-id="slide-08.role-02.item-03">承接CRM、SFA、ERP字段与接口开发</div>
+                <div class="item" data-text-id="slide-08.role-02.item-04">负责主数据治理、权限审批和内部推广</div>
+              </div>
+            </section>
+            <section class="role-card" style="--role-line: linear-gradient(90deg, var(--fs-violet), var(--fs-orange));">
+              <div>
+                <h3 data-text-id="slide-08.role-03.title">双方协同</h3>
+                <p data-text-id="slide-08.role-03.body">围绕生产可用、验收可见、推广可持续来共同推进。</p>
+              </div>
+              <div class="role-list">
+                <div class="item" data-text-id="slide-08.role-03.item-01">接口同步方向、字段、频率和容量</div>
+                <div class="item" data-text-id="slide-08.role-03.item-02">数据权限、日志留痕、合规审查</div>
+                <div class="item" data-text-id="slide-08.role-03.item-03">里程碑验收指标与风险假设</div>
+                <div class="item" data-text-id="slide-08.role-03.item-04">月度运营复盘与AI效果评测</div>
+              </div>
+            </section>
+          </div>
+          <div class="handoff-visual">
+            <div class="handoff-box" data-text-id="slide-08.visual.box-01">业务规则<br>与真实数据</div>
+            <div class="handoff-arrow"></div>
+            <div class="handoff-box" data-text-id="slide-08.visual.box-02">飞书入口<br>与AI能力</div>
+            <div class="handoff-arrow"></div>
+            <div class="handoff-box" data-text-id="slide-08.visual.box-03">试点运营<br>与持续迭代</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/feishu-deck.js"></script>
+</body>
+</html>
